@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, BRANCHES, HERO_IDS, VIDEOS, PHOTOS, T, CAT_NAMES, CAT_ORDER, CAT_FACE } from './malumot.mjs';
+import { WORKSHOP, MODELS3D } from './ustaxona.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'dist', SITE.base.replaceAll('/', ''));
@@ -164,12 +165,12 @@ function card(p, lang, opts = {}) {
 
 function header(lang, alt) {
   const t = T[lang];
-  const nav = [['katalog/', t.nav.catalog], ['#hamkorlar', t.nav.partners], ['biz-haqimizda/', t.nav.about], ['aloqa/', t.nav.contacts]];
+  const nav = [['katalog/', t.nav.catalog], ['ustaxona/', WORKSHOP.t[lang].nav], ['#hamkorlar', t.nav.partners], ['biz-haqimizda/', t.nav.about], ['aloqa/', t.nav.contacts]];
   const href = (h) => (h.startsWith('#') ? url(lang, '') + h : url(lang, h));
   return `<a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="top__in wrap">
 <a class="brand" href="${url(lang)}"><img src="${B}img/logo.png" width="587" height="184" alt="STARMIX — ${t.home}"></a>
-<nav class="nav" aria-label="${t.menu}"><ul>${nav.map(([h, l]) => `<li><a href="${href(h)}">${l}</a></li>`).join('')}</ul></nav>
+<nav class="nav" aria-label="${t.menu}"><ul>${nav.filter(([h]) => h !== '#hamkorlar').map(([h, l]) => `<li><a href="${href(h)}">${l}</a></li>`).join('')}</ul></nav>
 <form class="hsearch" action="${url(lang, 'katalog/')}" role="search" data-suggest><label class="sr" for="hq">${t.search}</label><input id="hq" name="q" type="search" placeholder="${esc(t.searchPh)}" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hq-list"><button type="submit" aria-label="${t.search}">${ICON.search}</button><ul class="sug" id="hq-list" role="listbox" aria-label="${t.search}" hidden></ul></form>
 <a class="top__tel" href="tel:${SITE.phones[0].tel}">${ICON.phone}<span>${SITE.phones[0].label}</span></a>
 <a class="lang" href="${alt}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.otherLabel}">${t.otherShort}</a>
@@ -212,7 +213,7 @@ function layout({ lang, path: p, altPath, title, desc, body, jsonld = [], ogImag
   const self = url(lang, p);
   const other = url(t.other, altPath ?? p);
   const uzU = lang === 'uz' ? self : other, ruU = lang === 'ru' ? self : other;
-  const csp = "default-src 'self'; img-src 'self' https://i.ytimg.com data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
+  const csp = "default-src 'self'; img-src 'self' https://i.ytimg.com data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -325,10 +326,14 @@ ${i < 4 ? `<span class="cat__strip" aria-hidden="true">${strip.map((p) => pictur
 <ul class="cats">${catTiles}</ul>
 </div></section>
 
+${wsTeaser(lang)}
+
 <section class="sec passport-sec" aria-labelledby="h-pass"><div class="wrap passport-wrap">
 <div class="sec__head sec__head--light"><h2 id="h-pass">${t.passportTitle}</h2><p>${t.passportLead}</p></div>
 <dl class="plate">${t.passport.map(([k, v, d]) => `<div class="plate__row"><dt>${k}</dt><dd>${plateVal(v)}<span>${d}</span></dd></div>`).join('')}</dl>
 </div></section>
+
+${m3dBlock(lang)}
 
 <section class="sec" id="hamkorlar" aria-labelledby="h-brands"><div class="wrap">
 <div class="sec__head"><h2 id="h-brands">${t.partnersTitle}</h2><p>${t.partnersLead}</p></div>
@@ -483,6 +488,91 @@ function notFound() {
   return layout({ lang: 'uz', path: '404.html', title: '404 — STARMIX', desc: t.notFoundText, body });
 }
 
+// ---------- Ustaxona yig'uvchi ----------
+const wsTypesOf = (r) => r.types.split(' ');
+const wsDefault = (r, type) => (r.def && r.def[type]) || r.opts[0];
+const wsCount = (type) => WORKSHOP.stages.flatMap((s) => s.roles).filter((r) => wsTypesOf(r).includes(type)).length;
+function wsTypeCards(lang, { asLinks = false } = {}) {
+  const w = WORKSHOP.t[lang];
+  return WORKSHOP.types.map((ty, i) => {
+    const face = byId[ty.face];
+    const inner = `<span class="wtype__img">${picture(pimg(face), '', { sizes: '180px' })}</span><span class="wtype__name">${esc(ty.name[lang])}</span><span class="wtype__lead">${esc(ty.lead[lang])}</span><span class="wtype__n">${wsCount(ty.id)} ${w.items}</span>`;
+    return asLinks
+      ? `<li><a class="wtype" href="${url(lang, `ustaxona/?t=${ty.id}`)}">${inner}</a></li>`
+      : `<label class="wtype"><input type="radio" name="t" value="${ty.id}"${i === 0 ? ' checked' : ''} class="wtype__r">${inner}</label>`;
+  }).join('');
+}
+function wsRole(lang, r, type) {
+  const w = WORKSHOP.t[lang];
+  const p = byId[wsDefault(r, type)];
+  const opts = r.opts.length > 1
+    ? `<div class="wrole__opts" role="group" aria-label="${esc(`${w.other}: ${r.name[lang]}`)}">${r.opts.map((id) => {
+      const o = byId[id]; const m = pimg(o); const n = esc(pick(o.name, lang));
+      return `<button type="button" class="wopt" aria-pressed="${id === p.id}" data-id="${id}" data-name="${n}" data-href="${url(lang, `mahsulot/${o.slug}/`)}" data-src="${B}${m.small}" title="${n}"><img src="${B}${m.small}" width="${m.w}" height="${m.h}" alt="${n}" loading="lazy" decoding="async"></button>`;
+    }).join('')}</div>`
+    : '';
+  return `<li class="wrole" data-role="${r.id}" data-types="${r.types}" data-def="${esc(JSON.stringify(r.def || {}))}" data-opt0="${r.opts[0]}" data-rname="${esc(r.name[lang])}">
+<label class="wrole__inc"><input type="checkbox" checked aria-label="${esc(`${w.include}: ${r.name[lang]}`)}"></label>
+<a class="wrole__img" href="${url(lang, `mahsulot/${p.slug}/`)}" tabindex="-1" aria-hidden="true"><img src="${B}${pimg(p).small}" width="${pimg(p).w}" height="${pimg(p).h}" alt="" loading="lazy" decoding="async"></a>
+<div class="wrole__txt"><span class="wrole__role">${esc(r.name[lang])}</span><a class="wrole__name" href="${url(lang, `mahsulot/${p.slug}/`)}">${esc(pick(p.name, lang))}</a><span class="wrole__why">${esc(r.why[lang])}</span>${opts}</div>
+</li>`;
+}
+function workshopPage(lang) {
+  const w = WORKSHOP.t[lang];
+  const c = crumbs(lang, [[w.title, url(lang, 'ustaxona/')]]);
+  const first = WORKSHOP.types[0].id;
+  const stages = WORKSHOP.stages.map((st) => {
+    const types = [...new Set(st.roles.flatMap(wsTypesOf))].join(' ');
+    return `<section class="wstage" data-types="${types}" aria-labelledby="ws-${st.id}"><h3 id="ws-${st.id}">${esc(st.name[lang])}</h3><ul class="wstage__list">${st.roles.map((r) => wsRole(lang, r, first)).join('')}</ul></section>`;
+  }).join('');
+  const typeNames = Object.fromEntries(WORKSHOP.types.map((ty) => [ty.id, ty.name[lang]]));
+  const body = `<div class="wrap page ws" data-ws data-names="${esc(JSON.stringify(typeNames))}" data-msg="${esc(w.msgHead)}" data-copied="${esc(w.copied)}" data-page="${abs(url(lang, 'ustaxona/'))}">${c.html}
+<div class="page__head"><h1>${w.title}</h1><p>${w.lead}</p></div>
+<fieldset class="ws__types"><legend class="ws__step">${w.step1}</legend><div class="wtypes">${wsTypeCards(lang)}</div></fieldset>
+<div class="ws__body">
+<div class="ws__list"><h2 class="ws__step">${w.step2}</h2>${stages}</div>
+<aside class="ws__sum" aria-labelledby="ws-sum-h"><div class="ws__card">
+<h2 id="ws-sum-h">${w.listTitle}</h2>
+<p class="ws__count"><b data-total>${wsCount(first)}</b> ${w.items}</p>
+<ol class="ws__ol" data-sumlist></ol><p class="ws__empty" data-empty hidden>${w.empty}</p>
+<a class="btn btn--primary ws__send" data-send href="${SITE.social.bot}" rel="noopener">${ICON.telegram}<span>${w.send}</span></a>
+<p class="ws__hint">${w.sendHint}</p>
+<div class="ws__more"><button type="button" class="btn btn--line" data-copy>${w.copy}</button><a class="btn btn--line" href="tel:${SITE.phones[0].tel}">${ICON.phone}<span>${w.call}</span></a></div>
+<p class="ws__copied" data-copymsg role="status"></p>
+</div></aside>
+</div>
+<a class="ws__jump" href="#ws-sum-h"><b data-total2>${wsCount(first)}</b> ${w.items} — ${w.jump}</a>
+</div>`;
+  return layout({ lang, path: 'ustaxona/', title: `${w.title} — STARMIX`, desc: w.desc, body, jsonld: [orgLd(lang), c.ld], bodyClass: 'is-ws' });
+}
+function wsTeaser(lang) {
+  const w = WORKSHOP.t[lang];
+  return `<section class="sec ws-teaser" aria-labelledby="h-ws"><div class="wrap">
+<div class="sec__head"><h2 id="h-ws">${w.homeTitle}</h2><p>${w.homeLead}</p></div>
+<ul class="wtypes wtypes--links">${wsTypeCards(lang, { asLinks: true })}</ul>
+<p class="cta"><a class="btn btn--primary" href="${url(lang, 'ustaxona/')}">${w.homeCta}</a></p>
+</div></section>`;
+}
+function m3dBlock(lang) {
+  const m = MODELS3D.t[lang];
+  const first = MODELS3D.items[0];
+  const link = (it) => (it.product ? { href: url(lang, `mahsulot/${byId[it.product].slug}/`), label: m.open } : { href: url(lang, 'ustaxona/'), label: m.build });
+  const credit = (it) => `${m.credit}: «${it.credit.title}» — ${it.credit.author}, CC BY`;
+  return `<section class="sec m3d-sec" aria-labelledby="h-3d"><div class="wrap m3d">
+<div class="m3d__stage" data-m3d data-viewer="${B}js/model-viewer.min.js">
+<model-viewer class="m3d__mv" data-src="${B}${first.file}" alt="${esc(first.name[lang])}" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral" touch-action="pan-y" interaction-prompt="none"></model-viewer>
+<p class="m3d__ph" data-m3d-ph>${gearRing(24)}<span>${m.load}</span></p>
+</div>
+<div class="m3d__side">
+<h2 id="h-3d">${m.title}</h2><p>${m.lead}</p>
+<div class="m3d__tabs" role="group" aria-label="${esc(m.title)}">${MODELS3D.items.map((it, i) => { const l = link(it); return `<button type="button" class="m3d__tab" aria-pressed="${i === 0}" data-src="${B}${it.file}" data-name="${esc(it.name[lang])}" data-note="${esc(it.note[lang])}" data-href="${l.href}" data-label="${esc(l.label)}" data-credit="${esc(credit(it))}" data-credit-url="${it.credit.url}">${esc(it.name[lang])}</button>`; }).join('')}</div>
+<p class="m3d__note" data-m3d-note>${esc(first.note[lang])}</p>
+<p><a class="btn btn--line" data-m3d-link href="${link(first).href}">${link(first).label}</a></p>
+<p class="m3d__credit"><a data-m3d-credit href="${first.credit.url}" rel="noopener">${esc(credit(first))}</a></p>
+</div>
+</div></section>`;
+}
+
 // ---------- yig'ish ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, 'public'), OUT, { recursive: true });
@@ -500,6 +590,7 @@ for (const lang of ['uz', 'ru']) {
   for (const p of products) put(`mahsulot/${p.slug}/`, productPage(lang, p));
   put('biz-haqimizda/', aboutPage(lang));
   put('aloqa/', contactsPage(lang));
+  put('ustaxona/', workshopPage(lang));
   // qidiruv indeksi
   const index = products.map((p) => ({
     i: p.id, s: p.slug, n: pick(p.name, lang), a: [p.name.uz, p.name.ru, p.name.en].filter(Boolean).join(' '),
