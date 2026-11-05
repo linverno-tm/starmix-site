@@ -1,0 +1,5 @@
+
+added 201 packages in 18s
+Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
+eski-mobil.json {'performance': 9, 'accessibility': 62, 'best-practices': 100, 'seo': 92} {'largest-contentful-paint': '33.8\xa0s', 'cumulative-layout-shift': '1', 'total-blocking-time': '1,030\xa0ms', 'speed-index': '10.8\xa0s', 'total-byte-weight': 'Total size was 8,185\xa0KiB'}
+eski-desktop.json {'performance': 0, 'accessibility': 64, 'best-practices': 0, 'seo': 92} {'largest-contentful-paint': '', 'cumulative-layout-shift': '', 'total-blocking-time': '', 'speed-index': '', 'total-byte-weight': 'Total size was 8,189\xa0KiB'}

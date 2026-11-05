@@ -1,0 +1,6 @@
+node_modules/
+dist/
+deploy/
+manba/eski-sahifalar/
+manba/eski-rasmlar/
+audit/lighthouse/*.json

@@ -1,0 +1,7 @@
+button-name: Buttons do not have an accessible name
+color-contrast: Background and foreground colors do not have a sufficient contrast ratio.
+heading-order: Heading elements are not in a sequentially-descending order
+link-name: Links do not have a discernible name
+meta-viewport: `[user-scalable="no"]` is used in the `<meta name="viewport">` element or the `[maximum-scale]` attribute is less than 5.
+select-name: Select elements do not have associated label elements.
+robots-txt: robots.txt is not valid

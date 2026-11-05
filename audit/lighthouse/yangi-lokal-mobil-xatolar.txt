@@ -1,0 +1,2 @@
+image-redundant-alt: Image elements have `[alt]` attributes that are redundant text.
+label-content-name-mismatch: Elements with visible text labels do not have matching accessible names.
