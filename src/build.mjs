@@ -562,7 +562,7 @@ function m3dBlock(lang) {
   return `<section class="sec m3d-sec" aria-labelledby="h-3d"><div class="wrap m3d">
 <div class="m3d__stage" data-m3d data-viewer="${B}js/model-viewer.min.js">
 <img class="m3d__poster" data-m3d-poster src="${B}${first.poster}" width="900" height="900" alt="${esc(first.name[lang])}" loading="lazy" decoding="async">
-<model-viewer class="m3d__mv" alt="${esc(first.name[lang])}" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="14deg" shadow-intensity="0.8" shadow-softness="0.8" exposure="1.05" environment-image="neutral" touch-action="pan-y" interaction-prompt="none"></model-viewer>
+<model-viewer class="m3d__mv" alt="${esc(first.name[lang])}" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="14deg" shadow-intensity="0.8" shadow-softness="0.8" exposure="1.05" environment-image="neutral" touch-action="pan-y" interaction-prompt="auto" interaction-prompt-threshold="2500"></model-viewer>
 <button type="button" class="m3d__play" data-m3d-play>${ICON.cube}<span>${m.play}</span></button>
 <p class="m3d__ph" data-m3d-ph>${gearRing(24)}<span>${m.load}</span></p>
 </div>
