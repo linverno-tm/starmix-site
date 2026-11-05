@@ -45,6 +45,24 @@ const BRAND_RX = {
 
 // «den» — eski saytdagi sinov yozuvi
 const JUNK = new Set([35]);
+// Eski saytdagi chala/xato tarjima qilingan nomlar (uz, ru); slug ham yangilanadi
+const NAME_FIX = {
+  2: ["TopCast TVC10D quyish mashinasi"], 24: ['Heraeus ligaturasi'], 36: ['Grafit tigel'], 37: ['Keramik tigel'],
+  39: ['Quyish pechi (spiralli)'], 41: ['Spiralli quyish pechi'], 69: ['Galvanika kukuni', 'Порошок для гальваники'],
+  82: ['Anka va punzellar (CP-21A)'], 88: ['Zargarlik verstagi'], 99: ["Tekstolit bolg'a", 'Текстолитовый молоток'],
+  108: ['Pinset'], 112: ['Sirkul'], 122: ['Stol qisqichi (tiski)'], 138: ["Yong'oq po'chog'i (galtovka uchun)", 'Орех (для галтовки)'],
+  142: ["Po'lat sharchalar (galtovka uchun)", 'Шарики (для галтовки)'], 143: ['Galtovka simi', 'Проволока для галтовки'],
+  164: ['Kompressor 5×8'], 179: ['Yoritgichli stol lupasi'], 263: ["Polirovka cho'tkasi", 'Щетка для полировки'],
+  286: ['Kigiz (turlari)'], 311: ['3D lazer gravirovka dastgohi'], 387: ['Rangli metallar granulyatsiya qurilmasi'],
+  388: ['Chiller (sovutgich)'], 424: ['Tosh yopishtirish yelimi', 'Клей для камней'],
+};
+const translit = (s) => s.toLowerCase().replace(/[ʻʼ'‘’`]/g, '').replace(/×/g, 'x').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+for (const p of katalog.products) {
+  const f = NAME_FIX[p.id];
+  if (!f) continue;
+  p.name = { ...p.name, uz: f[0], ...(f[1] ? { ru: f[1] } : {}) };
+  p.slug = `${p.id}-${translit(f[0])}`;
+}
 const products = katalog.products.filter((p) => catById[p.cat] && !JUNK.has(p.id)).map((p) => {
   const hay = [p.name.uz, p.name.ru, p.name.en, ...(p.desc.ru || []), ...(p.specs.ru || []), ...(p.specs.uz || [])].join(' ');
   const brands = Object.entries(BRAND_RX).filter(([, rx]) => rx.test(hay)).map(([s]) => s);
