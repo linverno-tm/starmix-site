@@ -214,7 +214,7 @@ function layout({ lang, path: p, altPath, title, desc, body, jsonld = [], ogImag
   const self = url(lang, p);
   const other = url(t.other, altPath ?? p);
   const uzU = lang === 'uz' ? self : other, ruU = lang === 'ru' ? self : other;
-  const csp = "default-src 'self'; img-src 'self' https://i.ytimg.com data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
+  const csp = "default-src 'self'; img-src 'self' https://i.ytimg.com data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
   return `<!doctype html>
 <html lang="${lang}">
 <head>
