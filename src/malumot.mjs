@@ -1,4 +1,7 @@
 // Kompaniya rekvizitlari va sayt matnlari (uz/ru). Manbalar: manba/MALUMOT.md
+// Kompaniya ochilgan yil: 2022 yilgi saytda «16+ yil» deyilgan. Tajriba yili shundan avtomatik hisoblanadi.
+export const FOUNDED = 2006;
+
 export const SITE = {
   name: 'STARMIX',
   origin: 'https://linverno-tm.github.io',
@@ -42,6 +45,13 @@ export const BRANCHES = [
     addr: { uz: 'Chilonzor tumani, Cho‘ponota ko‘chasi, 10A', ru: 'Чиланзарский р-н, ул. Чапаната, 10А' },
     note: { uz: 'Katta uskunalar shourumi', ru: 'Шоурум крупного оборудования' },
   },
+  {
+    id: 'shirin', phone: 0, lat: 41.276366, lng: 69.1852,
+    yandex: 'https://yandex.uz/maps/?ll=69.1852%2C41.276366&z=17&pt=69.1852,41.276366',
+    name: { uz: 'Shirin ko‘chasidagi do‘kon', ru: 'Магазин на улице Ширин' },
+    addr: { uz: 'Uchtepa tumani, Shirin ko‘chasi, 9A', ru: 'Учтепинский р-н, ул. Ширин, 9А' },
+    note: { uz: '1-qavat', ru: '1 этаж' },
+  },
 ];
 
 // Hero «lupa»sidagi mahsulotlar (eski sayt ID'lari)
@@ -72,7 +82,7 @@ export const T = {
     menu: 'Menyu', close: 'Yopish', search: 'Mahsulot qidirish', searchPh: 'Masalan: lazer payka, Fischer, gips',
     call: 'Qo‘ng‘iroq qilish', callShort: 'Qo‘ng‘iroq', reset: 'Filtrni tozalash', write: 'Telegram’da yozish', toCatalog: 'Katalogni ochish',
     metaTitle: 'STARMIX — zargarlik asbob-uskunalari Toshkentda',
-    metaDesc: 'Zargarlik ustaxonasi uchun uskuna, asbob va sarf materiallari: quyish, polirovka, lazer payka, analizatorlar. Toshkentda 3 ta do‘kon, O‘zbekiston bo‘ylab yetkazish.',
+    metaDesc: `Zargarlik ustaxonasi uchun uskuna, asbob va sarf materiallari: quyish, polirovka, lazer payka, analizatorlar. Toshkentda ${BRANCHES.length} ta do‘kon, O‘zbekiston bo‘ylab yetkazish.`,
     heroTitle: 'Zargarlik ustaxonasi uchun hamma narsa',
     heroLead: 'Quyish apparatidan tortib egovgacha — 500 dan ortiq uskuna va asbob Toshkentdagi do‘konlarimizda.',
     lensHint: 'Uskunani tanlang',
@@ -85,12 +95,12 @@ export const T = {
     passportTitle: 'STARMIX pasporti',
     passportLead: 'Uskunadagi kabi — faqat raqamlar va faktlar.',
     passport: [
-      ['Tajriba', '16+ yil', 'zargarlik uskunalarini yetkazib berish'],
+      ['Tajriba', { since: FOUNDED, unit: 'yil' }, 'zargarlik uskunalarini yetkazib berish'],
       ['Assortiment', '500+', 'turdagi uskuna, asbob va material'],
       ['Toshkent bo‘ylab', 'Shu kuni', 'do‘konda bor mahsulot buyurtma kuni yetkaziladi'],
       ['O‘zbekiston bo‘ylab', '1 kun', 'viloyatlarga yetkazish muddati'],
       ['Chetdan buyurtma', '≤ 20 ish kuni', 'katalogda yo‘q uskunani alohida olib kelamiz'],
-      ['Do‘konlar', '3 ta', 'har kuni 08:00–18:00, Toshkent'],
+      ['Do‘konlar', `${BRANCHES.length} ta`, 'har kuni 08:00–18:00, Toshkent'],
     ],
     lifeTitle: 'Ustaxona hayoti',
     lifeLead: 'Ishlab chiqaruvchilar bilan master-klasslar, seminarlar va uskuna namoyishlari.',
@@ -121,7 +131,7 @@ export const T = {
     aboutText: [
       'STARMIX zargarlik buyumlari ishlab chiqaruvchilar uchun yuqori texnologiyali uskunalarni yetkazib beradi. Assortimentda nemis Fischer metall analizatoridan italyan OROTIG lazer paykasigacha 500 dan ortiq mahsulot bor.',
       'Biz mamlakatdagi yirik rasmiy distribyutorlardanmiz. Katalogda yo‘q uskunani chet eldan alohida buyurtma qilish mumkin — 20 ish kunidan oshmaydi.',
-      'Toshkentda 3 ta do‘konimiz bor. Do‘konda bor mahsulot shahar bo‘ylab buyurtma kuni, O‘zbekiston bo‘ylab 1 kunda yetkaziladi.',
+      `Toshkentda ${BRANCHES.length} ta do‘konimiz bor. Do‘konda bor mahsulot shahar bo‘ylab buyurtma kuni, O‘zbekiston bo‘ylab 1 kunda yetkaziladi.`,
     ],
     notFound: 'Sahifa topilmadi', notFoundText: 'Havola eskirgan bo‘lishi mumkin. Katalogdan qidirib ko‘ring.',
     orderMsg: (name) => `Assalomu alaykum! Saytdan yozyapman: «${name}» haqida narx va mavjudligini bilmoqchiman.`,
@@ -134,7 +144,7 @@ export const T = {
     menu: 'Меню', close: 'Закрыть', search: 'Поиск товаров', searchPh: 'Например: лазерная пайка, Fischer, гипс',
     call: 'Позвонить', callShort: 'Позвонить', reset: 'Сбросить фильтр', write: 'Написать в Telegram', toCatalog: 'Открыть каталог',
     metaTitle: 'STARMIX — ювелирные инструменты и оборудование в Ташкенте',
-    metaDesc: 'Оборудование, инструменты и расходные материалы для ювелирной мастерской: литьё, полировка, лазерная пайка, анализаторы. 3 магазина в Ташкенте, доставка по Узбекистану.',
+    metaDesc: `Оборудование, инструменты и расходные материалы для ювелирной мастерской: литьё, полировка, лазерная пайка, анализаторы. ${BRANCHES.length} магазина в Ташкенте, доставка по Узбекистану.`,
     heroTitle: 'Всё для ювелирной мастерской',
     heroLead: 'От литейной машины до напильника — более 500 видов оборудования и инструментов в наших магазинах в Ташкенте.',
     lensHint: 'Выберите оборудование',
@@ -147,12 +157,12 @@ export const T = {
     passportTitle: 'Паспорт STARMIX',
     passportLead: 'Как у оборудования — только цифры и факты.',
     passport: [
-      ['Опыт', '16+ лет', 'поставок ювелирного оборудования'],
+      ['Опыт', { since: FOUNDED, unit: 'лет' }, 'поставок ювелирного оборудования'],
       ['Ассортимент', '500+', 'видов оборудования, инструментов и материалов'],
       ['По Ташкенту', 'В тот же день', 'товар из наличия доставим в день заказа'],
       ['По Узбекистану', '1 день', 'срок доставки в регионы'],
       ['Заказ из-за рубежа', '≤ 20 раб. дней', 'привезём оборудование, которого нет в каталоге'],
-      ['Магазины', '3', 'ежедневно 08:00–18:00, Ташкент'],
+      ['Магазины', `${BRANCHES.length}`, 'ежедневно 08:00–18:00, Ташкент'],
     ],
     lifeTitle: 'Жизнь мастерской',
     lifeLead: 'Мастер-классы с производителями, семинары и демонстрации оборудования.',
@@ -183,7 +193,7 @@ export const T = {
     aboutText: [
       'STARMIX поставляет высокотехнологичное оборудование для производителей ювелирных изделий. В ассортименте более 500 наименований — от немецкого металлоанализатора Fischer до итальянской лазерной пайки OROTIG.',
       'Мы — один из крупнейших официальных дистрибьюторов в стране. Оборудование, которого нет в каталоге, можно заказать из-за рубежа — не более 20 рабочих дней.',
-      'В Ташкенте работают 3 наших магазина. Товар из наличия доставляем по городу в день заказа, по Узбекистану — за 1 день.',
+      `В Ташкенте работают ${BRANCHES.length} наших магазина. Товар из наличия доставляем по городу в день заказа, по Узбекистану — за 1 день.`,
     ],
     notFound: 'Страница не найдена', notFoundText: 'Возможно, ссылка устарела. Попробуйте найти товар в каталоге.',
     orderMsg: (name) => `Здравствуйте! Пишу с сайта: хочу узнать цену и наличие «${name}».`,

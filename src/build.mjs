@@ -43,6 +43,11 @@ const BRAND_RX = {
   flashforge: /flash ?forge|waxjet/i, 'so-tec': /so-?tec/i, cimo: /\bcimo\b/i, 'riace-wax': /riace/i, menzerna: /menzerna/i, skymen: /skymen/i,
 };
 
+// Tajriba yili: build paytida hisoblanadi, sahifada sayt.js joriy yil bo'yicha yangilaydi
+const ruYears = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'год' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'года' : 'лет');
+const yearsText = (since, unit) => { const n = new Date().getFullYear() - since; return `${n} ${unit === 'yil' ? 'yil' : ruYears(n)}`; };
+const plateVal = (v) => (typeof v === 'object' ? `<strong data-since="${v.since}" data-unit="${v.unit}">${yearsText(v.since, v.unit)}</strong>` : `<strong>${v}</strong>`);
+
 // «den» — eski saytdagi sinov yozuvi
 const JUNK = new Set([35]);
 // Eski saytdagi chala/xato tarjima qilingan nomlar (uz, ru); slug ham yangilanadi
@@ -322,7 +327,7 @@ ${i < 4 ? `<span class="cat__strip" aria-hidden="true">${strip.map((p) => pictur
 
 <section class="sec passport-sec" aria-labelledby="h-pass"><div class="wrap passport-wrap">
 <div class="sec__head sec__head--light"><h2 id="h-pass">${t.passportTitle}</h2><p>${t.passportLead}</p></div>
-<dl class="plate">${t.passport.map(([k, v, d]) => `<div class="plate__row"><dt>${k}</dt><dd><strong>${v}</strong><span>${d}</span></dd></div>`).join('')}</dl>
+<dl class="plate">${t.passport.map(([k, v, d]) => `<div class="plate__row"><dt>${k}</dt><dd>${plateVal(v)}<span>${d}</span></dd></div>`).join('')}</dl>
 </div></section>
 
 <section class="sec" id="hamkorlar" aria-labelledby="h-brands"><div class="wrap">
@@ -443,7 +448,7 @@ function aboutPage(lang) {
   const body = `<div class="wrap page">${c.html}
 <div class="about">
 <div class="page__head"><h1>${t.aboutTitle}</h1>${t.aboutText.map((x, i) => `<p${i === 0 ? ' class="lead"' : ''}>${x}</p>`).join('')}</div>
-<dl class="plate plate--light">${t.passport.map(([k, v, d]) => `<div class="plate__row"><dt>${k}</dt><dd><strong>${v}</strong><span>${d}</span></dd></div>`).join('')}</dl>
+<dl class="plate plate--light">${t.passport.map(([k, v, d]) => `<div class="plate__row"><dt>${k}</dt><dd>${plateVal(v)}<span>${d}</span></dd></div>`).join('')}</dl>
 </div>
 <h2 class="sub-h">${t.lifeTitle}</h2>
 <ul class="album">${office.map((k) => `<li>${picture(meta[k], 'STARMIX', { sizes: '(min-width: 900px) 33vw, 50vw' })}</li>`).join('')}</ul>

@@ -34,7 +34,7 @@ Shiorlar: «Zargarlar ishonchi — STARMIX UZ» (YouTube), «Best service, Best 
 | Asboblar do'koni (1-do'kon) | Toshkent, Uchtepa t., Chilonzor 11-mavze, 13-uy (33-xona). Mo'ljal: «Shuhrat» chorrahasi. 41.27938, 69.19639 | +998 98 888 78 08 |
 | Mum va toshlar do'koni (2-do'kon) | Chilonzor 11-mavze, 12-uy. 41.27856, 69.19633 | +998 98 888 68 08 |
 | Uskunalar do'koni (3-do'kon) | Chilonzor t., Cho'ponota ko'chasi, 10A. 41.27464, 69.22158 | +998 98 888 78 08 |
-| 2GIS'dagi 4-manzil (tasdiqlanmagan) | Shirin ko'chasi, 9a | — |
+| Shirin ko'chasidagi do'kon (4-do'kon, 2GIS) | Uchtepa t., Shirin ko'chasi, 9a, 1-qavat. 41.276366, 69.1852 | +998 98 888 78 08 (2GIS'da raqam yo'q) |
 
 - Ish vaqti: har kuni 08:00–18:00 (Telegram kanal va 2GIS).
 - E-mail: info@starmix.uz. Yellow Pages'da: ravshan@starmixtools.com.
@@ -67,7 +67,7 @@ Helmut Fischer (DE), Sunstone (US), Osborn, Vallorbe (CH), Durston (UK), Certus,
 
 ## Egasidan so'raladigan savollar
 1. Buyurtma qaysi Telegram'ga kelsin: @starmixtools_bot yoki @starmixtools (shaxsiy)?
-2. Shirin ko'chasi 9a — 4-do'konmi? Saytga qo'shilsinmi?
+2. ~~Shirin 9a~~ — egasi 05.11 da «qo'yaver» dedi, saytga qo'shildi.
 3. Narxlar saytda ko'rsatilsinmi (hozir faqat 28 ta mahsulotda, eski)?
-4. «16+ yil» — 2022 yilgi matn; hozir «20 yil» deb yozish to'g'rimi?
+4. ~~«16+ yil»~~ — egasi tasdiqladi: ochilgan yil 2006, saytda tajriba yili avtomatik hisoblanadi (2026 da «20 yil»).
 5. Google Maps'dagi «yopilgan» belgisini tuzatish.
