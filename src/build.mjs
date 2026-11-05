@@ -170,14 +170,14 @@ function header(lang, alt) {
 <header class="top"><div class="top__in wrap">
 <a class="brand" href="${url(lang)}"><img src="${B}img/logo.png" width="587" height="184" alt="STARMIX — ${t.home}"></a>
 <nav class="nav" aria-label="${t.menu}"><ul>${nav.map(([h, l]) => `<li><a href="${href(h)}">${l}</a></li>`).join('')}</ul></nav>
-<form class="hsearch" action="${url(lang, 'katalog/')}" role="search"><label class="sr" for="hq">${t.search}</label><input id="hq" name="q" type="search" placeholder="${esc(t.searchPh)}" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="${t.search}">${ICON.search}</button></form>
+<form class="hsearch" action="${url(lang, 'katalog/')}" role="search" data-suggest><label class="sr" for="hq">${t.search}</label><input id="hq" name="q" type="search" placeholder="${esc(t.searchPh)}" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hq-list"><button type="submit" aria-label="${t.search}">${ICON.search}</button><ul class="sug" id="hq-list" role="listbox" aria-label="${t.search}" hidden></ul></form>
 <a class="top__tel" href="tel:${SITE.phones[0].tel}">${ICON.phone}<span>${SITE.phones[0].label}</span></a>
 <a class="lang" href="${alt}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.otherLabel}">${t.otherShort}</a>
 <button class="burger" type="button" popovertarget="mnav" aria-label="${t.menu}">${ICON.menu}</button>
 </div></header>
 <div id="mnav" class="mnav" popover>
 <div class="mnav__head"><img src="${B}img/logo.png" width="587" height="184" alt="" class="mnav__logo"><button type="button" popovertarget="mnav" popovertargetaction="hide" aria-label="${t.close}">${ICON.close}</button></div>
-<form action="${url(lang, 'katalog/')}" role="search" class="mnav__search"><label class="sr" for="mq">${t.search}</label><input id="mq" name="q" type="search" placeholder="${esc(t.searchPh)}" enterkeyhint="search"><button type="submit" aria-label="${t.search}">${ICON.search}</button></form>
+<form action="${url(lang, 'katalog/')}" role="search" class="mnav__search" data-suggest><label class="sr" for="mq">${t.search}</label><input id="mq" name="q" type="search" placeholder="${esc(t.searchPh)}" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mq-list"><button type="submit" aria-label="${t.search}">${ICON.search}</button><ul class="sug" id="mq-list" role="listbox" aria-label="${t.search}" hidden></ul></form>
 <ul class="mnav__links">${nav.map(([h, l]) => `<li><a href="${href(h)}">${l}</a></li>`).join('')}</ul>
 <div class="mnav__cats">${cats.map((c) => `<a href="${url(lang, `katalog/${c.slug}/`)}">${esc(c.name[lang])}</a>`).join('')}</div>
 <p class="mnav__tel">${SITE.phones.map((p) => `<a href="tel:${p.tel}">${p.label}</a>`).join('')}</p>
