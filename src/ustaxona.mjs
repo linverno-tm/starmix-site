@@ -80,11 +80,11 @@ export const WORKSHOP = {
 // 3D ko'rinish (Sketchfab, CC BY — muallif ko'rsatilishi shart)
 export const MODELS3D = {
   t: {
-    uz: { title: 'Uskunani 3D’da aylantirib ko‘ring', lead: 'Sichqoncha yoki barmoq bilan aylantiring, yaqinlashtiring.', load: '3D model yuklanmoqda…', open: 'Katalogda ko‘rish', build: 'Ustaxona yig‘uvchiga o‘tish', credit: '3D model' },
-    ru: { title: 'Покрутите оборудование в 3D', lead: 'Вращайте мышкой или пальцем, приближайте.', load: 'Загружаем 3D-модель…', open: 'Смотреть в каталоге', build: 'Открыть конструктор мастерской', credit: '3D-модель' },
+    uz: { title: 'Uskunani 3D’da aylantirib ko‘ring', lead: 'Sichqoncha yoki barmoq bilan aylantiring, yaqinlashtiring.', load: '3D model yuklanmoqda…', play: '3D’da aylantirish', open: 'Katalogda ko‘rish', build: 'Ustaxona yig‘uvchiga o‘tish', credit: '3D model' },
+    ru: { title: 'Покрутите оборудование в 3D', lead: 'Вращайте мышкой или пальцем, приближайте.', load: 'Загружаем 3D-модель…', play: 'Покрутить в 3D', open: 'Смотреть в каталоге', build: 'Открыть конструктор мастерской', credit: '3D-модель' },
   },
   items: [
-    { id: 'mikroskop', file: '3d/mikroskop.glb', product: 136, name: { uz: 'Stereo mikroskop', ru: 'Стереомикроскоп' }, note: { uz: 'Toshlarni o‘rnatish, gravirovka va sifat nazorati uchun.', ru: 'Для закрепки камней, гравировки и контроля качества.' }, credit: { title: 'Stereo Microscope', author: 'Touati_Fellouh', url: 'https://sketchfab.com/3d-models/stereo-microscope-9d9b102e11334a42bbe8e7901285e111' } },
-    { id: 'uzuk', file: '3d/uzuk.glb', name: { uz: 'Brilliantli uzuk', ru: 'Кольцо с бриллиантом' }, note: { uz: 'Shunday buyum uchun qaysi uskunalar kerak — ustaxona yig‘uvchida.', ru: 'Какое оборудование нужно для такого изделия — в конструкторе мастерской.' }, credit: { title: 'Ring, Gold with Diamond', author: 'LucasNeves', url: 'https://sketchfab.com/3d-models/ring-gold-with-diamond-5a03949eea904d6989f87aaf5d172722' } },
+    { id: 'mikroskop', file: '3d/mikroskop.glb', poster: 'img/3d/mikroskop.webp', product: 136, name: { uz: 'Stereo mikroskop', ru: 'Стереомикроскоп' }, note: { uz: 'Toshlarni o‘rnatish, gravirovka va sifat nazorati uchun.', ru: 'Для закрепки камней, гравировки и контроля качества.' }, credit: { title: 'Stereo Microscope', author: 'Touati_Fellouh', url: 'https://sketchfab.com/3d-models/stereo-microscope-9d9b102e11334a42bbe8e7901285e111' } },
+    { id: 'uzuk', file: '3d/uzuk.glb', poster: 'img/3d/uzuk.webp', name: { uz: 'Brilliantli uzuk', ru: 'Кольцо с бриллиантом' }, note: { uz: 'Shunday buyum uchun qaysi uskunalar kerak — ustaxona yig‘uvchida.', ru: 'Какое оборудование нужно для такого изделия — в конструкторе мастерской.' }, credit: { title: 'Ring, Gold with Diamond', author: 'LucasNeves', url: 'https://sketchfab.com/3d-models/ring-gold-with-diamond-5a03949eea904d6989f87aaf5d172722' } },
   ],
 };

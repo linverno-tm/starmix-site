@@ -127,6 +127,7 @@ const ICON = {
   close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>',
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>',
   grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>',
+  cube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.7 8 12 11.7 5.3 8 12 4.3zM5 9.7l6 3.4v6.6l-6-3.4V9.7zm8 10v-6.6l6-3.4v6.6l-6 3.4z"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
 };
 
@@ -560,12 +561,14 @@ function m3dBlock(lang) {
   const credit = (it) => `${m.credit}: «${it.credit.title}» — ${it.credit.author}, CC BY`;
   return `<section class="sec m3d-sec" aria-labelledby="h-3d"><div class="wrap m3d">
 <div class="m3d__stage" data-m3d data-viewer="${B}js/model-viewer.min.js">
-<model-viewer class="m3d__mv" data-src="${B}${first.file}" alt="${esc(first.name[lang])}" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral" touch-action="pan-y" interaction-prompt="none"></model-viewer>
+<img class="m3d__poster" data-m3d-poster src="${B}${first.poster}" width="900" height="900" alt="${esc(first.name[lang])}" loading="lazy" decoding="async">
+<model-viewer class="m3d__mv" alt="${esc(first.name[lang])}" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="14deg" shadow-intensity="0.8" shadow-softness="0.8" exposure="1.05" environment-image="neutral" touch-action="pan-y" interaction-prompt="none"></model-viewer>
+<button type="button" class="m3d__play" data-m3d-play>${ICON.cube}<span>${m.play}</span></button>
 <p class="m3d__ph" data-m3d-ph>${gearRing(24)}<span>${m.load}</span></p>
 </div>
 <div class="m3d__side">
 <h2 id="h-3d">${m.title}</h2><p>${m.lead}</p>
-<div class="m3d__tabs" role="group" aria-label="${esc(m.title)}">${MODELS3D.items.map((it, i) => { const l = link(it); return `<button type="button" class="m3d__tab" aria-pressed="${i === 0}" data-src="${B}${it.file}" data-name="${esc(it.name[lang])}" data-note="${esc(it.note[lang])}" data-href="${l.href}" data-label="${esc(l.label)}" data-credit="${esc(credit(it))}" data-credit-url="${it.credit.url}">${esc(it.name[lang])}</button>`; }).join('')}</div>
+<div class="m3d__tabs" role="group" aria-label="${esc(m.title)}">${MODELS3D.items.map((it, i) => { const l = link(it); return `<button type="button" class="m3d__tab" aria-pressed="${i === 0}" data-src="${B}${it.file}" data-poster="${B}${it.poster}" data-name="${esc(it.name[lang])}" data-note="${esc(it.note[lang])}" data-href="${l.href}" data-label="${esc(l.label)}" data-credit="${esc(credit(it))}" data-credit-url="${it.credit.url}">${esc(it.name[lang])}</button>`; }).join('')}</div>
 <p class="m3d__note" data-m3d-note>${esc(first.note[lang])}</p>
 <p><a class="btn btn--line" data-m3d-link href="${link(first).href}">${link(first).label}</a></p>
 <p class="m3d__credit"><a data-m3d-credit href="${first.credit.url}" rel="noopener">${esc(credit(first))}</a></p>
